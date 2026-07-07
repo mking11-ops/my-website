@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" style="--paper:#FCFBF7;--ink:#1F1B16;--muted:#6E675B;--lime:#8FA81C;--lime-br:#B4CC1F;--orange:#BE571E;--hair:#E7E2D6;--serif:'Newsreader',Georgia,serif;--sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--wrap:1140px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiminalAI — Where innovation meets accountability</title>
+
+  <!-- Fonts: Newsreader (editorial serif), IBM Plex Sans (technical body), IBM Plex Mono (labels/data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+
+  <!--
+    Everything that CAN be an inline style now lives on the elements below.
+    What remains here is only what inline styles cannot express:
+      • the universal box-sizing reset (universal selector)
+      • ::selection / ::before / ::after / ::placeholder pseudo-elements
+      • :hover / :focus / :focus-visible states (and the base rules their hovers depend on)
+      • the .rise keyframe entrance animation
+      • @media queries (responsive + reduced-motion) — with !important so they win over inlined values
+  -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    a { color: inherit; text-decoration: none; }
+
+    ::selection { background: var(--lime-br); color: var(--ink); }
+
+    /* --- Nav links (base kept here so their :hover can override without inline clashes) --- */
+    .nav-links a {
+      font-size: 14.5px; color: var(--muted);
+      position: relative; padding-bottom: 2px;
+      transition: color .2s ease;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; right: 100%; bottom: -2px;
+      height: 1.5px; background: var(--lime); transition: right .25s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { right: 0; }
+
+    .nav-cta {
+      font-family: var(--sans); font-size: 14px; font-weight: 500;
+      color: var(--ink) !important; border: 1px solid var(--ink);
+      padding: 8px 16px; border-radius: 100px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-cta::after { display: none; }
+    .nav-cta:hover { background: var(--ink); color: var(--paper) !important; }
+
+    /* --- Button hovers (base is inlined; only the state lives here) --- */
+    .btn:hover .arw { transform: translateX(4px); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--orange) 88%, black) !important; }
+    .btn-ghost:hover { border-color: var(--ink) !important; }
+
+    /* --- Project status dots --- */
+    .p-status.live::before   { content: "● "; font-size: 9px; vertical-align: middle; }
+    .p-status.coming::before { content: "○ "; font-size: 9px; vertical-align: middle; }
+
+    /* --- Subscribe: styled fallback form (Option B) + focus/placeholder states --- */
+    .sub-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .sub-form input {
+      flex: 1 1 240px; min-width: 0;
+      font-family: var(--sans); font-size: 15px; color: var(--ink);
+      padding: 13px 18px; border: 1px solid var(--hair); border-radius: 100px;
+      background: #fff; outline: none; transition: border-color .2s ease;
+    }
+    .sub-form input::placeholder { color: #a49d8f; }
+    .sub-form input:focus { border-color: var(--ink); }
+
+    .sub-note a:hover { border-color: var(--orange) !important; }
+
+    /* --- Entrance motion (subtle, staggered) --- */
+    .rise { opacity: 0; transform: translateY(14px); animation: rise .8s cubic-bezier(.2,.7,.3,1) forwards; }
+    .rise.d1 { animation-delay: .05s; }
+    .rise.d2 { animation-delay: .16s; }
+    .rise.d3 { animation-delay: .27s; }
+    .rise.d4 { animation-delay: .38s; }
+    .rise.d5 { animation-delay: .5s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    :focus-visible { outline: 2.5px solid var(--orange); outline-offset: 3px; border-radius: 3px; }
+
+    /* --- Responsive (!important beats the inlined base values) --- */
+    @media (max-width: 860px) {
+      .offer-grid { grid-template-columns: 1fr !important; }
+      .offer { padding: 30px 0 !important; border-right: none !important; }
+      .proj { grid-template-columns: 1fr !important; gap: 12px !important; }
+      .proj .p-status { padding-top: 0 !important; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding-left: 22px !important; padding-right: 22px !important; }
+      .nav-links { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rise { animation: none; opacity: 1; transform: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body style="margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;font-size:17px;">
+
+  <!-- ===================== NAV ===================== -->
+  <header id="nav" style="position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s ease;">
+    <div class="wrap" style="width:100%;max-width:var(--wrap);margin:0 auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="#top" style="font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0.02em;display:inline-flex;align-items:center;gap:9px;"><span style="width:8px;height:8px;flex:none;background:linear-gradient(90deg,var(--lime) 50%,var(--orange) 50%);border-radius:50%;"></span>Liminal&nbsp;AI</a>
+      <nav class="nav-links" style="display:flex;gap:30px;align-items:center;">
+        <a href="#newsletter">Newsletter</a>
+        <a href="#blog">Blog</a>
+        <a href="#projects">Projects</a>
+        <a href="https://liminalaiafrica.substack.com/" target="_blank" rel="noopener" class="nav-cta">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <a id="top"></a>
+  <section style="padding:clamp(70px,12vw,150px) 0 clamp(50px,7vw,96px);">
+    <div class="wrap" style="width:100%;max-width:var(--wrap);margin:0 auto;padding:0 32px;">
+      <p class="rise d1" style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);max-width:620px;margin-bottom:clamp(28px,4vw,46px);">
+        <span style="color:var(--ink);">liminal</span> · <span style="font-style:normal;color:var(--muted);text-transform:none;letter-spacing:0.04em;">adjective</span> — of or relating to a threshold; the ambiguous space between one state and the next.
+      </p>
+
+      <h1 class="rise d2" style="font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,6.4vw,5.1rem);line-height:1.04;letter-spacing:-0.02em;margin:0;max-width:15ch;color:var(--ink);">Writing from the <em style="font-style:italic;color:var(--orange);">threshold</em> of artificial intelligence.</h1>
+
+      <p class="rise d3" style="margin:clamp(26px,3.4vw,40px) 0 0;max-width:56ch;font-size:clamp(1.02rem,1.4vw,1.22rem);color:var(--muted);line-height:1.62;">
+        LiminalAI is a publication watching the threshold where innovation meets
+        accountability — offering intellectual foresight into Africa's evolving AI governance,
+        and bridging the gap between emerging technology and the policy that gives it a
+        sovereign, digital future.
+      </p>
+
+      <div class="rise d4" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(30px,3.6vw,44px);">
+        <a href="https://liminalaiafrica.substack.com/" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:15px;font-weight:500;padding:13px 24px;border-radius:100px;transition:transform .18s ease,background .2s ease,color .2s ease,border-color .2s ease;background:var(--orange);color:var(--paper);border:1px solid var(--orange);">Read the newsletter <span class="arw" style="transition:transform .2s ease;">→</span></a>
+        <a href="#projects" class="btn btn-ghost" style="display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:15px;font-weight:500;padding:13px 24px;border-radius:100px;transition:transform .18s ease,background .2s ease,color .2s ease,border-color .2s ease;background:transparent;color:var(--ink);border:1px solid var(--hair);">Explore the projects</a>
+      </div>
+
+      <!-- Signature: lime meets burnt orange at one seam -->
+      <div class="rise d5" aria-hidden="true" style="display:flex;align-items:center;margin:clamp(56px,8vw,104px) 0 0;">
+        <span style="height:2px;flex:1 1 0;background:linear-gradient(90deg,transparent,var(--lime));"></span>
+        <span style="width:11px;height:11px;flex:none;margin:0 -1px;border-radius:50%;background:var(--ink);"></span>
+        <span style="height:2px;flex:1 1 0;background:linear-gradient(90deg,var(--orange),transparent);"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHAT'S HERE ===================== -->
+  <section id="newsletter" style="padding:clamp(64px,10vw,128px) 0;">
+    <div class="wrap" style="width:100%;max-width:var(--wrap);margin:0 auto;padding:0 32px;">
+      <div style="max-width:640px;margin-bottom:clamp(44px,6vw,72px);">
+        <div style="display:flex;align-items:center;gap:12px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none;"></span><span style="height:1px;background:var(--hair);flex:1;"></span></div>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-0.015em;margin:14px 0 0;color:var(--ink);">Three ways in.</h2>
+        <p style="margin:18px 0 0;color:var(--muted);max-width:52ch;">Everything Liminal AI publishes lives in one of three places — a rhythm of dispatches, arguments, and the living work behind them.</p>
+      </div>
+
+      <div class="offer-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;">
+        <div class="offer" style="padding:40px 40px 40px 0;border-top:1px solid var(--hair);border-right:1px solid var(--hair);">
+          <span style="font-family:var(--mono);font-size:12px;color:var(--lime);font-weight:500;letter-spacing:0.1em;">01 / Newsletter</span>
+          <h3 style="font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:18px 0 12px;color:var(--ink);letter-spacing:-0.01em;">The dispatch</h3>
+          <p style="margin:0;color:var(--muted);font-size:15.5px;line-height:1.58;">Regular notes on where AI actually is this week — the releases that matter and the ones that don't — sent straight to your inbox.</p>
+        </div>
+        <div class="offer" id="blog" style="padding:40px;border-top:1px solid var(--hair);border-right:1px solid var(--hair);">
+          <span style="font-family:var(--mono);font-size:12px;color:var(--lime);font-weight:500;letter-spacing:0.1em;">02 / Blog</span>
+          <h3 style="font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:18px 0 12px;color:var(--ink);letter-spacing:-0.01em;">The essays</h3>
+          <p style="margin:0;color:var(--muted);font-size:15.5px;line-height:1.58;">Longer writing and arguments: the ideas that need more room than a newsletter, worked through slowly and in the open.</p>
+        </div>
+        <div class="offer" style="padding:40px 34px 40px 40px;border-top:1px solid var(--hair);">
+          <span style="font-family:var(--mono);font-size:12px;color:var(--lime);font-weight:500;letter-spacing:0.1em;">03 / Projects</span>
+          <h3 style="font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:18px 0 12px;color:var(--ink);letter-spacing:-0.01em;">The living work</h3>
+          <p style="margin:0;color:var(--muted);font-size:15.5px;line-height:1.58;">Ongoing research we maintain and update over time, not one-off posts — reference you can return to as the field moves.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects" style="padding:clamp(64px,10vw,128px) 0;background:var(--paper);">
+    <div class="wrap" style="width:100%;max-width:var(--wrap);margin:0 auto;padding:0 32px;">
+      <div style="max-width:640px;margin-bottom:clamp(44px,6vw,72px);">
+        <div style="display:flex;align-items:center;gap:12px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none;"></span><span style="height:1px;background:var(--hair);flex:1;"></span></div>
+        <p style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;">Ongoing research</p>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.12;letter-spacing:-0.015em;margin:14px 0 0;color:var(--ink);">What we're tracking.</h2>
+        <p style="margin:18px 0 0;color:var(--muted);max-width:52ch;">We're starting with two living projects and building from there. Each is maintained continuously rather than published once.</p>
+      </div>
+
+      <div class="proj" style="display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.6fr) auto;gap:28px;align-items:baseline;padding:clamp(30px,4vw,44px) 0;border-top:1px solid var(--hair);">
+        <div style="font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.1;letter-spacing:-0.015em;color:var(--ink);">Frontier&nbsp;Models</div>
+        <div style="color:var(--muted);font-size:16px;line-height:1.55;">A running record of the most capable systems — what shipped, what it can do, and how fast the gap is moving.</div>
+        <div class="p-status live" style="font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;align-self:start;padding-top:6px;color:var(--lime);">Live</div>
+      </div>
+
+      <div class="proj" style="display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.6fr) auto;gap:28px;align-items:baseline;padding:clamp(30px,4vw,44px) 0;border-top:1px solid var(--hair);">
+        <div style="font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.1;letter-spacing:-0.015em;color:var(--ink);">Energy</div>
+        <div style="color:var(--muted);font-size:16px;line-height:1.55;">The power behind the models — data centres, grids, and the real cost of running intelligence at scale.</div>
+        <div class="p-status live" style="font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;align-self:start;padding-top:6px;color:var(--lime);">Live</div>
+      </div>
+
+      <div class="proj" style="display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.6fr) auto;gap:28px;align-items:baseline;padding:clamp(30px,4vw,44px) 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);">
+        <div style="font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.1;letter-spacing:-0.015em;color:var(--ink);">AI&nbsp;in&nbsp;Society</div>
+        <div style="color:var(--muted);font-size:16px;line-height:1.55;">How these systems land in ordinary life — work, institutions, and the question of who gets to decide.</div>
+        <div class="p-status coming" style="font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;align-self:start;padding-top:6px;color:var(--muted);">Coming soon</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SUBSCRIBE ===================== -->
+  <section id="subscribe" style="padding:clamp(64px,10vw,128px) 0;text-align:left;">
+    <div class="wrap" style="width:100%;max-width:var(--wrap);margin:0 auto;padding:0 32px;">
+      <div style="max-width:560px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none;"></span><span style="height:1px;background:var(--hair);flex:1;"></span></div>
+        <p style="font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin:0;">Stay on the threshold</p>
+        <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;letter-spacing:-0.02em;margin:16px 0 0;">Get the newsletter, <em style="font-style:italic;color:var(--lime);">free.</em></h2>
+        <p style="color:var(--muted);margin:18px 0 30px;max-width:46ch;">A calm, considered read on AI governance in Africa — no hype, no doom, just the clearest picture we can build. Unsubscribe anytime.</p>
+
+        <!-- ============================================================
+             OPTION A (active): Substack's official embed.
+             Real signups flow straight into your Substack list.
+             Styled by Substack, so it won't match your fonts/colours.
+             ============================================================ -->
+        <div style="max-width:460px;border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:#fff;">
+          <iframe
+            src="https://liminalaiafrica.substack.com/embed"
+            title="Subscribe to LiminalAI"
+            width="100%" height="150"
+            frameborder="0" scrolling="no"
+            loading="lazy"
+            style="display:block;width:100%;"></iframe>
+        </div>
+
+        <!-- ============================================================
+             OPTION B (alternative): your own styled form that hands off
+             to Substack. Delete OPTION A above and un-comment this to use it.
+             (Its .sub-form styles are kept in the <style> block above, since
+             the :focus and ::placeholder states can't be expressed inline.)
+
+        <form class="sub-form" action="https://liminalaiafrica.substack.com/subscribe" method="get" target="_blank">
+          <input type="email" name="email" placeholder="you@email.com" aria-label="Email address" required />
+          <button type="submit" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:15px;font-weight:500;padding:13px 24px;border-radius:100px;transition:transform .18s ease,background .2s ease,color .2s ease,border-color .2s ease;background:var(--orange);color:var(--paper);border:1px solid var(--orange);">Subscribe <span class="arw" style="transition:transform .2s ease;">→</span></button>
+        </form>
+        ============================================================ -->
+
+        <p class="sub-note" style="font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:16px;">Published on Substack — <a href="https://liminalaiafrica.substack.com/archive" target="_blank" rel="noopener" style="color:var(--orange);border-bottom:1px solid transparent;transition:border-color .2s;">read the archive →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="border-top:1px solid var(--hair);padding:40px 0;">
+    <div class="wrap" style="width:100%;max-width:var(--wrap);margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;">
+      <a href="#top" style="font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:0.02em;display:inline-flex;align-items:center;gap:9px;"><span style="width:8px;height:8px;flex:none;background:linear-gradient(90deg,var(--lime) 50%,var(--orange) 50%);border-radius:50%;"></span>Liminal&nbsp;AI</a>
+      <span style="font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:0.03em;">© 2026 Liminal AI — writing from the in-between.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Add a hairline under the nav only once you've scrolled — keeps the top clean.
+    // Driven as an inline style so no extra stylesheet rule is needed.
+    const nav = document.getElementById('nav');
+    const onScroll = () => { nav.style.borderBottomColor = window.scrollY > 8 ? 'var(--hair)' : 'transparent'; };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  </script>
+
+</body>
+</html>

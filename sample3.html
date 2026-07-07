@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiminalAI — Where innovation meets accountability</title>
+  <meta name="description" content="LiminalAI watches the threshold where innovation meets accountability — intellectual foresight into Africa's evolving AI governance." />
+
+  <!-- Fonts: Newsreader (editorial serif), IBM Plex Sans (technical body), IBM Plex Mono (labels/data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Brand tokens ---------- */
+    :root {
+      --paper:   #FCFBF7;   /* warm near-white background — carries the whitespace */
+      --paper-2: #F4F1E7;   /* very soft warm tint — row hover only */
+      --ink:     #1F1B16;   /* warm near-black — primary text */
+      --muted:   #6E675B;   /* warm taupe-grey — secondary text */
+      --lime:    #8FA81C;   /* grounded lime green — one half of the threshold */
+      --lime-br: #B4CC1F;   /* brighter lime — small graphic accents only */
+      --orange:  #BE571E;   /* burnt orange — the other half of the threshold */
+      --hair:    #E7E2D6;   /* faint warm hairline rules */
+
+      --serif: "Newsreader", Georgia, serif;
+      --sans:  "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --mono:  "IBM Plex Mono", ui-monospace, monospace;
+
+      --wrap: 1140px;
+    }
+
+    /* ---------- Reset / base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.6;
+      font-size: 17px;
+    }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--lime-br); color: var(--ink); }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+
+    /* Shared label style (mono eyebrows) */
+    .label {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    /* eyebrow sitting directly above a section heading */
+    .sec-eyebrow { display: block; margin: 0 0 6px; }
+
+    /* ---------- Nav ---------- */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s ease;
+    }
+    header.nav.scrolled { border-bottom-color: var(--hair); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding-top: 22px; padding-bottom: 22px;
+    }
+    .wordmark {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; gap: 9px;
+    }
+    /* the seam-dot echoes the threshold motif */
+    .wordmark .seam {
+      width: 8px; height: 8px; flex: none;
+      background: linear-gradient(90deg, var(--lime) 50%, var(--orange) 50%);
+      border-radius: 50%;
+    }
+    .nav-links { display: flex; gap: 30px; align-items: center; }
+    .nav-links a {
+      font-size: 14.5px; color: var(--muted);
+      position: relative; padding-bottom: 2px;
+      transition: color .2s ease;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; right: 100%; bottom: -2px;
+      height: 1.5px; background: var(--lime); transition: right .25s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { right: 0; }
+    .nav-cta {
+      font-family: var(--sans); font-size: 14px; font-weight: 500;
+      color: var(--ink) !important; border: 1px solid var(--ink);
+      padding: 8px 16px; border-radius: 100px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-cta::after { display: none; }
+    .nav-cta:hover { background: var(--ink); color: var(--paper) !important; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding-top: clamp(70px, 12vw, 150px); padding-bottom: clamp(50px, 7vw, 96px); }
+    .hero-def {
+      max-width: 620px;
+      margin-bottom: clamp(28px, 4vw, 46px);
+    }
+    .hero-def .word { color: var(--ink); }
+    .hero-def .pos { font-style: normal; color: var(--muted); text-transform: none; letter-spacing: 0.04em; }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 6.4vw, 5.1rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      margin: 0;
+      max-width: 15ch;
+      color: var(--ink);
+    }
+    .hero h1 em { font-style: italic; color: var(--orange); }
+
+    .hero-sub {
+      margin: clamp(26px, 3.4vw, 40px) 0 0;
+      max-width: 56ch;
+      font-size: clamp(1.02rem, 1.4vw, 1.22rem);
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(30px, 3.6vw, 44px); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--sans); font-size: 15px; font-weight: 500;
+      padding: 13px 24px; border-radius: 100px;
+      transition: transform .18s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .btn .arw { transition: transform .2s ease; }
+    .btn:hover .arw { transform: translateX(4px); }
+    .btn-primary { background: var(--orange); color: var(--paper); border: 1px solid var(--orange); }
+    .btn-primary:hover { background: color-mix(in srgb, var(--orange) 88%, black); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--hair); }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    /* ---------- Threshold signature ---------- */
+    /* The one memorable element: lime meets burnt orange at a single seam. */
+    .threshold {
+      display: flex; align-items: center;
+      margin: clamp(56px, 8vw, 104px) 0 0;
+    }
+    .threshold .seg { height: 2px; flex: 1 1 0; }
+    .threshold .seg.lime  { background: linear-gradient(90deg, transparent, var(--lime)); }
+    .threshold .seg.orange{ background: linear-gradient(90deg, var(--orange), transparent); }
+    .threshold .node {
+      width: 11px; height: 11px; flex: none; margin: 0 -1px;
+      border-radius: 50%; background: var(--ink);
+    }
+
+    /* ---------- Generic section rhythm (lots of air) ---------- */
+    section { padding: clamp(64px, 10vw, 128px) 0; }
+    .sec-head { max-width: 640px; margin-bottom: clamp(44px, 6vw, 72px); }
+    .sec-head h2 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.12;
+      letter-spacing: -0.015em; margin: 14px 0 0; color: var(--ink);
+    }
+    .sec-head p { margin: 18px 0 0; color: var(--muted); max-width: 52ch; }
+
+    /* thin divider echoing the motif, but quieter than the hero threshold */
+    .rule { display: flex; align-items: center; gap: 12px; }
+    .rule.tight { margin-bottom: 20px; }
+    .rule .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); flex: none; }
+    .rule .ln { height: 1px; background: var(--hair); flex: 1; }
+
+    /* shared footer-of-section text link (mono, burnt orange) */
+    .sec-foot { margin-top: clamp(28px, 3.4vw, 40px); }
+    .textlink {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em;
+      color: var(--orange); border-bottom: 1px solid transparent;
+      transition: border-color .2s ease;
+    }
+    .textlink .arw { transition: transform .2s ease; }
+    .textlink:hover { border-color: var(--orange); }
+    .textlink:hover .arw { transform: translateX(4px); }
+
+    /* ---------- "Three ways in" — the index into what follows ---------- */
+    .offer-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .offer {
+      display: block; color: inherit;
+      padding: 40px 34px 40px 0;
+      border-top: 1px solid var(--hair);
+    }
+    .offer:not(:last-child) { border-right: 1px solid var(--hair); padding-right: 40px; }
+    .offer:not(:first-child) { padding-left: 40px; }
+    .offer .num { font-family: var(--mono); font-size: 12px; color: var(--lime); font-weight: 500; letter-spacing: 0.1em; }
+    .offer h3 {
+      font-family: var(--serif); font-weight: 500; font-size: 1.5rem;
+      margin: 18px 0 12px; color: var(--ink); letter-spacing: -0.01em;
+      transition: color .2s ease;
+    }
+    .offer p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.58; }
+    .offer .go {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 18px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--orange);
+    }
+    .offer .go .arw { transition: transform .2s ease; }
+    a.offer:hover h3 { color: var(--orange); }
+    a.offer:hover .go .arw { transform: translateX(4px); }
+
+    /* ---------- Newsletter — recent dispatches ---------- */
+    .dispatches { list-style: none; margin: 0; padding: 0; }
+    .dispatches li:first-child .dispatch { border-top: 1px solid var(--hair); }
+    .dispatch {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+      align-items: baseline; gap: 24px;
+      padding: 22px 10px;
+      border-bottom: 1px solid var(--hair);
+      transition: background .18s ease;
+    }
+    .dispatch:hover { background: var(--paper-2); }
+    .d-no { font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0.06em; color: var(--lime); }
+    .d-title {
+      font-family: var(--serif); font-weight: 400; font-size: 1.28rem;
+      line-height: 1.3; letter-spacing: -0.01em; color: var(--ink);
+      transition: color .18s ease;
+    }
+    .dispatch:hover .d-title { color: var(--orange); }
+    .d-meta {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em;
+      color: var(--muted); white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    .d-meta .arw { color: var(--muted); transition: transform .2s ease, color .2s ease; }
+    .dispatch:hover .d-meta .arw { transform: translateX(4px); color: var(--orange); }
+
+    /* ---------- Projects ---------- */
+    .projects { background: var(--paper); }
+    .proj {
+      display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) auto;
+      gap: 28px; align-items: baseline;
+      padding: clamp(30px, 4vw, 44px) 0;
+      border-top: 1px solid var(--hair);
+    }
+    .proj:last-of-type { border-bottom: 1px solid var(--hair); }
+    .proj .p-name {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.1;
+      letter-spacing: -0.015em; color: var(--ink);
+      transition: color .18s ease;
+    }
+    a.proj:hover .p-name { color: var(--orange); }
+    .p-arw {
+      font-family: var(--sans); color: var(--orange); margin-left: 12px;
+      display: inline-block; opacity: 0; transform: translateX(-5px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    a.proj:hover .p-arw { opacity: 1; transform: none; }
+    .proj .p-desc { color: var(--muted); font-size: 16px; line-height: 1.55; }
+    .proj .p-status {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      white-space: nowrap; align-self: start; padding-top: 6px;
+    }
+    .p-status.live   { color: var(--lime); }
+    .p-status.live::before  { content: "● "; font-size: 9px; vertical-align: middle; }
+    .p-status.coming { color: var(--muted); }
+    .p-status.coming::before { content: "○ "; font-size: 9px; vertical-align: middle; }
+
+    /* ---------- Blog — recent writing ---------- */
+    .writing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+      gap: 42px 40px;
+    }
+    .piece { display: block; color: inherit; }
+    .piece-date {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--orange);
+    }
+    .piece h3 {
+      font-family: var(--serif); font-weight: 400; font-size: 1.34rem;
+      line-height: 1.26; letter-spacing: -0.01em; color: var(--ink);
+      margin: 10px 0 8px; transition: color .18s ease;
+    }
+    a.piece:hover h3 { color: var(--orange); }
+    .piece p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+    /* ---------- Subscribe / footer ---------- */
+    .subscribe { text-align: left; }
+    .sub-inner { max-width: 560px; }
+    .sub-inner .label { margin: 0; }
+    .subscribe h2 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08;
+      letter-spacing: -0.02em; margin: 16px 0 0;
+    }
+    .subscribe h2 em { font-style: italic; color: var(--lime); }
+    .subscribe p { color: var(--muted); margin: 18px 0 30px; max-width: 46ch; }
+    /* Substack embed — contained so it blends with the section */
+    .sub-embed {
+      max-width: 460px;
+      border: 1px solid var(--hair);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .sub-embed iframe { display: block; width: 100%; }
+    .sub-note { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 16px; }
+    .sub-note a { color: var(--orange); border-bottom: 1px solid transparent; transition: border-color .2s; }
+    .sub-note a:hover { border-color: var(--orange); }
+
+    footer.foot { border-top: 1px solid var(--hair); padding: 40px 0; }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px 34px; flex-wrap: wrap; }
+    .foot-inner .wordmark { font-size: 15px; }
+    .foot-links { display: flex; gap: 26px; flex-wrap: wrap; }
+    .foot-links a { font-size: 14px; color: var(--muted); transition: color .2s ease; }
+    .foot-links a:hover { color: var(--ink); }
+    .foot-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.03em; width: 100%; }
+
+    /* ---------- Entrance motion (hero: subtle, staggered) ---------- */
+    .rise { opacity: 0; transform: translateY(14px); animation: rise .8s cubic-bezier(.2,.7,.3,1) forwards; }
+    .rise.d1 { animation-delay: .05s; }
+    .rise.d2 { animation-delay: .16s; }
+    .rise.d3 { animation-delay: .27s; }
+    .rise.d4 { animation-delay: .38s; }
+    .rise.d5 { animation-delay: .5s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* ---------- Scroll reveal (below-the-fold previews) ---------- */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    :focus-visible { outline: 2.5px solid var(--orange); outline-offset: 3px; border-radius: 3px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .offer-grid { grid-template-columns: 1fr; }
+      .offer, .offer:not(:last-child), .offer:not(:first-child) {
+        padding: 30px 0; border-right: none; padding-left: 0; padding-right: 0;
+      }
+      .proj { grid-template-columns: 1fr; gap: 12px; }
+      .proj .p-status { padding-top: 0; }
+    }
+    @media (max-width: 620px) {
+      .wrap { padding: 0 22px; }
+      .nav-links { display: none; }         /* keep the top bar clean on phones */
+      .nav-inner { justify-content: space-between; }
+      .dispatch { grid-template-columns: 1fr; gap: 6px; padding: 20px 4px; }
+      .d-meta { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .rise { animation: none; opacity: 1; transform: none; }
+      .reveal { opacity: 1; transform: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="wordmark"><span class="seam"></span>Liminal&nbsp;AI</a>
+      <nav class="nav-links">
+        <a href="#newsletter">Newsletter</a>
+        <a href="#projects">Projects</a>
+        <a href="#blog">Blog</a>
+        <a href="https://liminalaiafrica.substack.com/" target="_blank" rel="noopener" class="nav-cta">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <a id="top"></a>
+  <section class="hero">
+    <div class="wrap">
+      <p class="label hero-def rise d1">
+        <span class="word">liminal</span> · <span class="pos">adjective</span> — of or relating to a threshold; the ambiguous space between one state and the next.
+      </p>
+
+      <h1 class="rise d2">Writing from the <em>threshold</em> of artificial intelligence.</h1>
+
+      <p class="hero-sub rise d3">
+        LiminalAI is a publication watching the threshold where innovation meets
+        accountability — offering intellectual foresight into Africa's evolving AI governance,
+        and bridging the gap between emerging technology and the policy that gives it a
+        sovereign, digital future.
+      </p>
+
+      <div class="hero-actions rise d4">
+        <a href="https://liminalaiafrica.substack.com/" target="_blank" rel="noopener" class="btn btn-primary">Read the newsletter <span class="arw">→</span></a>
+        <a href="#projects" class="btn btn-ghost">Explore the projects</a>
+      </div>
+
+      <!-- Signature: lime meets burnt orange at one seam -->
+      <div class="threshold rise d5" aria-hidden="true">
+        <span class="seg lime"></span>
+        <span class="node"></span>
+        <span class="seg orange"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== THREE WAYS IN (index) ===================== -->
+  <section id="ways">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="rule"><span class="dot"></span><span class="ln"></span></div>
+        <h2>Three ways in.</h2>
+        <p>Everything Liminal AI publishes lives in one of three places — a rhythm of dispatches, arguments, and the living work behind them. Each one is previewed below.</p>
+      </div>
+
+      <div class="offer-grid reveal">
+        <a class="offer" href="#newsletter">
+          <span class="num">01 / Newsletter</span>
+          <h3>The dispatch</h3>
+          <p>Regular notes on where AI actually is this week — the releases that matter and the ones that don't — sent straight to your inbox.</p>
+          <span class="go">See recent issues <span class="arw">→</span></span>
+        </a>
+        <a class="offer" href="#blog">
+          <span class="num">02 / Blog</span>
+          <h3>The essays</h3>
+          <p>Longer writing and arguments: the ideas that need more room than a newsletter, worked through slowly and in the open.</p>
+          <span class="go">Read the blog <span class="arw">→</span></span>
+        </a>
+        <a class="offer" href="#projects">
+          <span class="num">03 / Projects</span>
+          <h3>The living work</h3>
+          <p>Ongoing research we maintain and update over time, not one-off posts — reference you can return to as the field moves.</p>
+          <span class="go">Browse projects <span class="arw">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEWSLETTER — recent dispatches ===================== -->
+  <section id="newsletter">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="rule"><span class="dot"></span><span class="ln"></span></div>
+        <p class="label sec-eyebrow">The newsletter</p>
+        <h2>Recent from the dispatch.</h2>
+        <p>A calm, considered read on where AI actually is — sent most weeks. Here are the latest issues.</p>
+      </div>
+
+      <ul class="dispatches reveal">
+        <li>
+          <a class="dispatch" href="https://liminalaiafrica.substack.com/" target="_blank" rel="noopener">
+            <span class="d-no">No. 42</span>
+            <span class="d-title">The gap between benchmark and behaviour</span>
+            <span class="d-meta">Jun 2026 · 9 min <span class="arw" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="dispatch" href="https://liminalaiafrica.substack.com/" target="_blank" rel="noopener">
+            <span class="d-no">No. 41</span>
+            <span class="d-title">Who actually pays for inference?</span>
+            <span class="d-meta">Jun 2026 · 7 min <span class="arw" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="dispatch" href="https://liminalaiafrica.substack.com/" target="_blank" rel="noopener">
+            <span class="d-no">No. 40</span>
+            <span class="d-title">Small models, big grid: compute's quiet trade-off</span>
+            <span class="d-meta">May 2026 · 11 min <span class="arw" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sec-foot reveal">
+        <a class="textlink" href="https://liminalaiafrica.substack.com/archive" target="_blank" rel="noopener">Browse the full archive <span class="arw">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="rule"><span class="dot"></span><span class="ln"></span></div>
+        <p class="label sec-eyebrow">Ongoing research</p>
+        <h2>What we're tracking.</h2>
+        <p>Long-running work, maintained continuously rather than published once. Each project is updated as the field moves.</p>
+      </div>
+
+      <div class="reveal">
+        <a class="proj" href="#projects">
+          <div class="p-name">Frontier&nbsp;Models<span class="p-arw" aria-hidden="true">→</span></div>
+          <div class="p-desc">A running record of the most capable systems — what shipped, what it can do, and how fast the gap is moving.</div>
+          <div class="p-status live">Live</div>
+        </a>
+
+        <a class="proj" href="#projects">
+          <div class="p-name">Energy<span class="p-arw" aria-hidden="true">→</span></div>
+          <div class="p-desc">The power behind the models — data centres, grids, and the real cost of running intelligence at scale.</div>
+          <div class="p-status live">Live</div>
+        </a>
+
+        <div class="proj">
+          <div class="p-name">AI&nbsp;in&nbsp;Society</div>
+          <div class="p-desc">How these systems land in ordinary life — work, institutions, and the question of who gets to decide.</div>
+          <div class="p-status coming">Coming soon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOG — recent writing ===================== -->
+  <section id="blog">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="rule"><span class="dot"></span><span class="ln"></span></div>
+        <p class="label sec-eyebrow">The blog</p>
+        <h2>Shorter, sharper, more often.</h2>
+        <p>Essays and field notes between the newsletters — the ideas that need a little more room to breathe.</p>
+      </div>
+
+      <div class="writing reveal">
+        <a class="piece" href="#blog">
+          <span class="piece-date">02 Jul 2026</span>
+          <h3>Reading a model card like a sceptic</h3>
+          <p>What the fine print says, what it avoids, and the three numbers worth checking first.</p>
+        </a>
+        <a class="piece" href="#blog">
+          <span class="piece-date">24 Jun 2026</span>
+          <h3>Nairobi's data-centre moment</h3>
+          <p>East Africa is on the AI infrastructure map. Here's what the buildout looks like from the ground.</p>
+        </a>
+        <a class="piece" href="#blog">
+          <span class="piece-date">17 Jun 2026</span>
+          <h3>Notes on the word "agent"</h3>
+          <p>A term doing far too much work — and a small taxonomy to keep conversations honest.</p>
+        </a>
+      </div>
+
+      <div class="sec-foot reveal">
+        <a class="textlink" href="https://liminalaiafrica.substack.com/" target="_blank" rel="noopener">Read all posts <span class="arw">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SUBSCRIBE ===================== -->
+  <section class="subscribe" id="subscribe">
+    <div class="wrap">
+      <div class="sub-inner reveal">
+        <div class="rule tight"><span class="dot"></span><span class="ln"></span></div>
+        <p class="label">Stay on the threshold</p>
+        <h2>Get the newsletter, <em>free.</em></h2>
+        <p>A calm, considered read on AI governance in Africa — no hype, no doom, just the clearest picture we can build. Unsubscribe anytime.</p>
+
+        <!-- ============================================================
+             OPTION A (active): Substack's official embed.
+             Real signups flow straight into your Substack list.
+             Styled by Substack, so it won't match your fonts/colours.
+             ============================================================ -->
+        <div class="sub-embed">
+          <iframe
+            src="https://liminalaiafrica.substack.com/embed"
+            title="Subscribe to LiminalAI"
+            width="100%" height="150"
+            frameborder="0" scrolling="no"
+            loading="lazy"></iframe>
+        </div>
+
+        <!-- ============================================================
+             OPTION B (alternative): your own styled form that hands off
+             to Substack. Delete OPTION A above and un-comment this to use it.
+
+        <form class="sub-form" action="https://liminalaiafrica.substack.com/subscribe" method="get" target="_blank">
+          <input type="email" name="email" placeholder="you@email.com" aria-label="Email address" required />
+          <button type="submit" class="btn btn-primary">Subscribe <span class="arw">→</span></button>
+        </form>
+        ============================================================ -->
+
+        <p class="sub-note">Published on Substack — <a href="https://liminalaiafrica.substack.com/archive" target="_blank" rel="noopener">read the archive →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <a href="#top" class="wordmark"><span class="seam"></span>Liminal&nbsp;AI</a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#newsletter">Newsletter</a>
+        <a href="#projects">Projects</a>
+        <a href="#blog">Blog</a>
+        <a href="https://liminalaiafrica.substack.com/" target="_blank" rel="noopener">Substack</a>
+      </nav>
+      <span class="foot-meta">© 2026 Liminal AI — writing from the in-between.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Add a hairline under the nav only once you've scrolled — keeps the top clean.
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Gentle scroll-reveal for the preview sections; respects reduced-motion.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveals = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      reveals.forEach(el => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(el => io.observe(el));
+    }
+  </script>
+
+</body>
+</html>
